@@ -18,11 +18,6 @@
     <name>OrcaNexus Aurora Adapter</name>
     <description>Aurora PostgreSQL runtime adapter using jOOQ</description>
 
-    <properties>
-        <aws.sdk.version>2.55.11</aws.sdk.version>
-        <aws.jdbc.wrapper.version>4.4.0</aws.jdbc.wrapper.version>
-    </properties>
-
     <dependencies>
 
         <!-- Domain ports and models -->

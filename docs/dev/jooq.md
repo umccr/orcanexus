@@ -9,10 +9,46 @@ reshape the generated model to fit Java preferences.
   and is **committed**. Treat it as generated: do not hand-edit it. It is excluded from
   Spotless and Checkstyle.
 - Regenerate with the Maven profile `generate-jooq` in `orcanexus-jooq/pom.xml`. It connects to
-  the database through the tunnel ([remote-tunnel.md](remote-tunnel.md); `dx.sh` `nexus_jooq`).
+  the database through the tunnel with IAM auth (see [Regenerating the model](#regenerating-the-model)).
 - The generator reads the **physical** schema (`inputSchema`) and emits the model under a
   possibly different **generated** name (`outputSchema`). Keep the two concepts distinct in
   configuration and comments.
+
+## Regenerating the model
+
+Codegen connects through the AWS JDBC Wrapper with the IAM plugin, the same way the `tunnel`
+profile does, so it needs an AWS session and the tunnel but no password. Connection values come
+from the environment that `nexus_cred` exports.
+
+1. Authenticate to AWS ([remote-tunnel.md](remote-tunnel.md#aws-session)).
+2. Open the tunnel and load the credentials, from the repository root:
+
+   ```
+   source dx.sh
+   nexus_key
+   nexus_tunnel
+   nexus_nc
+   nexus_env
+   nexus_cred
+   ```
+
+3. Regenerate: `nexus_jooq`.
+4. Check the result with `git diff --stat orcanexus-jooq`, then `mvn -DskipTests compile`.
+5. Close the tunnel: `nexus_stop`.
+
+Read the diff before committing:
+
+- **Empty:** the committed model is current. Nothing to commit.
+- **Additive and compiling** (new tables or columns, type metadata): commit the generated files
+  on their own. They track the upstream warehouse and change no API behaviour.
+- **Breaks compilation, or adds fields to expose:** this changes code or API behaviour, so it
+  needs its own OpenSpec change ([spec-driven.md](spec-driven.md)).
+
+If the first codegen run fails with `Read timed out`, the dev Aurora Serverless v2 cluster was
+probably scaled down to zero and is still resuming. Wait a moment and run `nexus_jooq` again.
+
+Agents use the `regenerate-jooq` skill (`.agents/skills/regenerate-jooq/`), which follows this
+section.
 
 ## Schema name mapping
 

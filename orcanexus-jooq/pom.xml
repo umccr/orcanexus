@@ -58,6 +58,23 @@
                                 <artifactId>postgresql</artifactId>
                                 <version>${postgresql.version}</version>
                             </dependency>
+                            <!-- IAM database auth, as the tunnel profile does at runtime. -->
+                            <dependency>
+                                <groupId>software.amazon.jdbc</groupId>
+                                <artifactId>aws-advanced-jdbc-wrapper</artifactId>
+                                <version>${aws.jdbc.wrapper.version}</version>
+                            </dependency>
+                            <!-- Resolve AWS SSO profiles in the credential chain. -->
+                            <dependency>
+                                <groupId>software.amazon.awssdk</groupId>
+                                <artifactId>sso</artifactId>
+                                <version>${aws.sdk.version}</version>
+                            </dependency>
+                            <dependency>
+                                <groupId>software.amazon.awssdk</groupId>
+                                <artifactId>ssooidc</artifactId>
+                                <version>${aws.sdk.version}</version>
+                            </dependency>
                         </dependencies>
 
                         <executions>
@@ -72,12 +89,14 @@
 
                         <configuration>
                             <jdbc>
-                                <driver>org.postgresql.Driver</driver>
+                                <driver>software.amazon.jdbc.Driver</driver>
+                                <!-- Connects through the local tunnel but signs the IAM token for  -->
+                                <!-- the cluster endpoint (iamHost). Values come from the env that  -->
+                                <!-- `nexus_cred` exports; no password is needed.                   -->
                                 <url>
-                                    jdbc:postgresql://127.0.0.1:5432/orcanexus?sslmode=require
+                                    jdbc:aws-wrapper:postgresql://127.0.0.1:${env.DB_PORT}/${env.DB_NAME}?wrapperPlugins=iam&amp;iamHost=${env.DB_HOST}&amp;iamPort=5432&amp;iamRegion=${env.AWS_REGION}&amp;iamUsername=${env.DB_USER}&amp;sslmode=require
                                 </url>
-                                <user>${db.user}</user>
-                                <password>${db.password}</password>
+                                <user>${env.DB_USER}</user>
                             </jdbc>
 
                             <generator>

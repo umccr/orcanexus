@@ -113,7 +113,8 @@ nexus_clean () {
 }
 
 nexus_jooq () {
-  mvn -pl orcanexus-jooq generate-sources -Pgenerate-jooq -Ddb.user="$DB_USER" -Ddb.password="$DB_PASS"
+  # Run after nexus_cred. The AWS JDBC wrapper signs the IAM token itself; no DB_PASS needed.
+  mvn -pl orcanexus-jooq generate-sources -Pgenerate-jooq
 }
 
 nexus_port () {
