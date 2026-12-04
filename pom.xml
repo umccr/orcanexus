@@ -33,6 +33,9 @@
         <spotbugs.plugin.version>4.10.4.1</spotbugs.plugin.version>
         <spotbugs.annotations.version>4.10.4</spotbugs.annotations.version>
         <enforcer.version>3.6.3</enforcer.version>
+
+        <aws.sdk.version>2.55.11</aws.sdk.version>
+        <aws.jdbc.wrapper.version>4.4.0</aws.jdbc.wrapper.version>
     </properties>
 
     <modules>

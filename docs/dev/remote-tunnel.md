@@ -59,7 +59,8 @@ nexus_cred
 - `nexus_env` writes the repository `.env` from AWS SSM. `nexus_cred` loads it into your shell
   as `AWS_REGION` and the `DB_*` variables. `.env` is git-ignored: never commit it.
 - You do not need to export `DB_PASS`. The AWS JDBC wrapper requests and refreshes the IAM token
-  itself.
+  itself, for the application and for jOOQ codegen ([jooq.md](jooq.md#regenerating-the-model)).
+  Only `nexus_psql` needs one, from `nexus_pass`.
 
 ## Run the application
 
@@ -99,4 +100,5 @@ still selects `local` (see [the rename](offline-mockdb.md#profile-rename-local-i
 | `nexus_nc` fails, or the application cannot connect | The tunnel is not running | `nexus_status`, then `nexus_tunnel`. Check your AWS session is still valid. |
 | The application starts but data endpoints return 500, and the log shows an unresolved `${DB_PORT}` or `${DB_NAME}` | `DB_*` variables are not set in the shell | Run `nexus_env` and `nexus_cred` in the same shell that starts the application. |
 | `nexus_key`, `nexus_tunnel` or `nexus_env` fail with an authentication error | The AWS session expired | `aws sso login`, then retry. |
+| The first connection fails with `Read timed out` | The dev Aurora Serverless v2 cluster was scaled down to zero and is resuming (cold start) | Wait a moment and retry. |
 | Port 5432 is already in use when opening the tunnel | Another process, or an old tunnel, holds the port | `nexus_stop`, or free the port. A local Postgres on 5432 conflicts: the mock database uses 5433 for this reason. |
