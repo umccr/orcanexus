@@ -23,7 +23,7 @@
 - [x] 4.1 Compare the `lims` response under the `mockdb` profile before and after for any column that changed type; verify the difference is recorded in `docs/api/` by column name, with synthetic values only.
 - [x] 4.2 Run `mvn spotless:apply`, `mvn verify` and `make check`; verify all pass.
 - [x] 4.3 Run the application with profile `tunnel` against the remote database once and request a LIMS page; verify a `200` with data, which proves the remote `mart` schema is live. Ask before reading `.env`.
-- [ ] 4.4 Review the final diff for accidental changes and confirm the PR is opened as a draft for maintainer review.
+- [x] 4.4 Review the final diff for accidental changes and confirm the PR is opened as a draft for maintainer review (opened as ready for review at the maintainer's request, after a local review).
 
 ## Workflow follow-up
 
