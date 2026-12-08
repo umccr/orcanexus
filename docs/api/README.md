@@ -30,16 +30,22 @@ The response is a Spring `PagedModel`:
 }
 ```
 
+* Each record in `content` has a fixed set of fields, keyed by their physical column names and
+  listed with their types in Swagger UI. Every field is present in every record, as `null` when
+  the column has no value. A column added to the warehouse is not returned until the API adds
+  it to the resource.
 * `sort` fields are the same column names that appear as keys in `content`. They are matched
-  exactly (case-sensitive); an unknown field is rejected. A trailing token other than `asc` or
-  `desc` is treated as another field name and is rejected the same way.
-* Ordering always ends with a stable tiebreaker (the first column), so paging is deterministic.
+  exactly (case-sensitive); any other field, including a warehouse column the API does not
+  return, is rejected. A trailing token other than `asc` or `desc` is treated as another field
+  name and is rejected the same way.
+* Ordering always ends with a stable tiebreaker (the first field of the record), so paging is
+  deterministic.
 * Defaults and the maximum size are configured through the Spring property namespace
   `spring.data.web.pageable.default-page-size` and `spring.data.web.pageable.max-page-size`
   (environment overrides `PAGE_DEFAULT_SIZE` and `PAGE_MAX_SIZE`).
 
 See [ADR 0006](../decisions/0006-offset-pagination-via-spring-data-web.md) and
-[ADR 0009](../decisions/0009-sort-fields-are-whitelisted-column-names.md).
+[ADR 0012](../decisions/0012-typed-resource-contracts.md).
 
 ## Errors
 
