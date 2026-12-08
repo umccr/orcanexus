@@ -50,18 +50,36 @@ Alternatives:
 
 ### 2. Global naming strategy, registered in both mappers
 
-- **JSON:** set Jackson's `SNAKE_CASE` property naming strategy through Spring Boot's Jackson
-  configuration (`spring.jackson.property-naming-strategy`, ADR 0007). The exact Boot 4 property
-  name is confirmed in the spike task. If Boot 4 has no such property, use a
-  `JsonMapperBuilderCustomizer` in `orcanexus-rest` instead.
-- **OpenAPI:** declare a springdoc/swagger-core `ModelResolver` bean, in a descriptively named
-  configuration class in `orcanexus-rest`, built on a Jackson 2 `ObjectMapper` with the same
-  `SNAKE_CASE` strategy.
+A single, descriptively named configuration class in `orcanexus-rest` registers `SNAKE_CASE` on
+both mappers:
+
+- **JSON:** a Boot `JsonMapperBuilderCustomizer` sets the strategy on the application's Jackson 3
+  mapper.
+- **OpenAPI:** a swagger-core `ModelResolver` bean, built on a copy of swagger-core's Jackson 2
+  mapper with the same strategy. springdoc registers `ModelConverter` beans automatically.
 
 `PagedModel`, `PagedModels.from` and the controllers are unchanged. Explicit `@JsonProperty`
 names are not renamed by a naming strategy, so `LimsResponse` keeps its exact keys.
 
+**Spike outcome (task 1.1):** Boot 4 has `spring.jackson.property-naming-strategy`, and with it
+the envelope serialises as `total_elements` and `total_pages`. With the `ModelResolver` bean,
+`PageMetadata` in `/v3/api-docs` lists `size`, `number`, `total_elements` and `total_pages`.
+Without the bean it lists `totalElements` and `totalPages`, so the bean is required. Query
+parameter names (`page`, `size`, `sort`) are unaffected. Actuator serialises with an isolated
+mapper by default (`management.endpoints.jackson.isolated-json-mapper=true`), so the strategy does
+not reach it.
+
+**Why a customizer rather than the Boot property:** the property would sit in
+`orcanexus-application`'s `application.yaml`, while the resolver must sit in `orcanexus-rest`.
+The rest tests cannot load that file, so they would restate the property, and the guard test would
+check a test-only copy. Keeping both registrations in one class lets tests import the real
+configuration and keeps the two mappers in step. This departs from ADR 0007's preference for a
+Boot property, deliberately, because the drift risk between the two mappers outweighs it.
+
 Alternatives:
+
+- Boot property plus the resolver bean: see above. The two settings would live in different
+  modules, and only a runtime check would catch a dropped YAML line.
 
 - Own envelope record (`PageResponse` with `@JsonProperty` page keys): explicit, but it replaces
   `PagedModel`, supersedes ADR 0006, and leaves snake_case as a per-resource opt-in. It is the
@@ -88,10 +106,10 @@ the fallback is taken, ADR 0013 supersedes ADR 0006 instead.
 
 ### Modules
 
-`orcanexus-rest` gets the resolver bean and the tests. The Jackson property goes in
-`orcanexus-application`'s `application.yaml`, next to the existing `spring.data.web.pageable`
-settings. `domain`, `aurora` and `jooq` are untouched, and the dependency rules in AGENTS.md
-still hold.
+Only `orcanexus-rest` changes: the naming configuration class and the tests. Web configuration
+belongs to `orcanexus-rest` (docs/dev/spring.md), and `orcanexus-application` picks the class up
+through component scanning. `domain`, `aurora` and `jooq` are untouched, and the dependency rules
+in AGENTS.md still hold.
 
 ## Risks / Trade-offs
 
@@ -104,5 +122,5 @@ still hold.
   transform may not split at digits the way the column name does, e.g. `r1Count`] -> Resource
   records keep explicit `@JsonProperty` names (ADR 0012), so the transform only touches
   framework and non-resource types.
-- [The global strategy reaches actuator output] -> Expected to be isolated, since Boot gives
-  actuator its own mapper by default. Verified at runtime in the tasks.
+- [The global strategy reaches actuator output] -> Boot gives actuator an isolated mapper by
+  default (confirmed in the spike). Verified at runtime in the tasks.

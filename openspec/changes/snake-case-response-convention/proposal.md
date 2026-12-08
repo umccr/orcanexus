@@ -38,10 +38,9 @@ This changes the API contract, so a maintainer should review it as a draft PR be
 
 ## Impact
 
-- `orcanexus-rest`: Jackson naming configuration, a springdoc model resolver bean, and the
-  paging and OpenAPI tests. Controllers and response records are unchanged.
-- `orcanexus-application`: the naming strategy property in `application.yaml`, if that is where
-  the Jackson setting lives (see design.md).
+- `orcanexus-rest`: one configuration class that sets the naming strategy on the JSON mapper
+  and on springdoc's model resolver, and the paging and OpenAPI tests. Controllers and response
+  records are unchanged.
 - Clients reading `page.totalElements` or `page.totalPages` must switch to `total_elements` and
   `total_pages`. Spring clients that deserialise into `PagedModel` need the same naming strategy.
 - Docs: `docs/api/README.md` (envelope example and the convention), a new ADR 0013, and an
