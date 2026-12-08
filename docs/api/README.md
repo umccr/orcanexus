@@ -15,7 +15,8 @@ OpenSpec change; keep this page in step when a change is archived.
 * Error responses keep the RFC 9457 member names (`type`, `title`, `status`, `detail`,
   `instance`).
 
-See [ADR 0013](../decisions/0013-snake-case-response-convention.md).
+The normative behaviour is the [api-naming spec](../../openspec/specs/api-naming/spec.md). See
+[ADR 0013](../decisions/0013-snake-case-response-convention.md).
 
 ## Pagination and sorting
 
