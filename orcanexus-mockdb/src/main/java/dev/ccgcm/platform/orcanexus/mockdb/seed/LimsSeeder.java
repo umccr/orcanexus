@@ -3,7 +3,8 @@ package dev.ccgcm.platform.orcanexus.mockdb.seed;
 import dev.ccgcm.platform.orcanexus.jooq.tables.Lims;
 import dev.ccgcm.platform.orcanexus.jooq.tables.records.LimsRecord;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 import java.util.BitSet;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
@@ -107,7 +108,8 @@ public final class LimsSeeder implements TableSeeder {
         int i = row++;
         var r = new LimsRecord();
         LocalDate date = plan.libraryDate(i);
-        LocalDateTime load = date.atStartOfDay().plusSeconds(LOAD_OFFSET_SECONDS);
+        OffsetDateTime load =
+            date.atStartOfDay().plusSeconds(LOAD_OFFSET_SECONDS).atOffset(ZoneOffset.UTC);
         if (boundaryFits && i == 0) {
           date = Boundaries.dateMin();
           load = Boundaries.timestampMin();

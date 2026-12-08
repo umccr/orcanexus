@@ -83,7 +83,16 @@ class SeedRunnerTest {
     assertThat(result.exitCode()).isZero();
     assertThat(result.rowCounts().keySet())
         .containsExactly(
-            "lims", "workflow", "fastq", "bam", "vcf", "workflow_output", "workflow_cost_report");
+            "lims",
+            "workflow",
+            "fastq",
+            "bam",
+            "vcf",
+            "workflow_output",
+            "workflow_cost_report",
+            "em_library_aliases",
+            "em_library_dns",
+            "em_library_services");
     assertThat(result.rowCounts()).containsEntry("lims", 600).containsEntry("workflow", 1200);
     assertThat(db.batchSizes).isNotEmpty().allMatch(n -> n <= SeedRunner.BATCH_SIZE);
     assertThat(db.batchSizes.stream().mapToInt(Integer::intValue).sum())

@@ -51,22 +51,22 @@ public class WorkflowOutput extends TableImpl<WorkflowOutputRecord> {
     /**
      * The column <code>mart.workflow_output.portal_run_id</code>.
      */
-    public final TableField<WorkflowOutputRecord, String> PORTAL_RUN_ID = createField(DSL.name("portal_run_id"), SQLDataType.CLOB, this, "");
+    public final TableField<WorkflowOutputRecord, String> PORTAL_RUN_ID = createField(DSL.name("portal_run_id"), SQLDataType.CHAR(16), this, "");
 
     /**
      * The column <code>mart.workflow_output.cohort_id</code>.
      */
-    public final TableField<WorkflowOutputRecord, String> COHORT_ID = createField(DSL.name("cohort_id"), SQLDataType.CLOB, this, "");
+    public final TableField<WorkflowOutputRecord, String> COHORT_ID = createField(DSL.name("cohort_id"), SQLDataType.VARCHAR(255), this, "");
 
     /**
      * The column <code>mart.workflow_output.bucket</code>.
      */
-    public final TableField<WorkflowOutputRecord, String> BUCKET = createField(DSL.name("bucket"), SQLDataType.CLOB, this, "");
+    public final TableField<WorkflowOutputRecord, String> BUCKET = createField(DSL.name("bucket"), SQLDataType.VARCHAR(63), this, "");
 
     /**
      * The column <code>mart.workflow_output.prefix</code>.
      */
-    public final TableField<WorkflowOutputRecord, String> PREFIX = createField(DSL.name("prefix"), SQLDataType.CLOB, this, "");
+    public final TableField<WorkflowOutputRecord, String> PREFIX = createField(DSL.name("prefix"), SQLDataType.VARCHAR(1024), this, "");
 
     /**
      * The column <code>mart.workflow_output.key_count</code>.

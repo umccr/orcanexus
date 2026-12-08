@@ -7,7 +7,7 @@ package dev.ccgcm.platform.orcanexus.jooq.tables.records;
 import dev.ccgcm.platform.orcanexus.jooq.tables.Workflow;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 
 import org.jooq.impl.TableRecordImpl;
 
@@ -98,7 +98,7 @@ public class WorkflowRecord extends TableRecordImpl<WorkflowRecord> {
     /**
      * Setter for <code>mart.workflow.workflow_start</code>.
      */
-    public WorkflowRecord setWorkflowStart(LocalDateTime value) {
+    public WorkflowRecord setWorkflowStart(OffsetDateTime value) {
         set(5, value);
         return this;
     }
@@ -106,14 +106,14 @@ public class WorkflowRecord extends TableRecordImpl<WorkflowRecord> {
     /**
      * Getter for <code>mart.workflow.workflow_start</code>.
      */
-    public LocalDateTime getWorkflowStart() {
-        return (LocalDateTime) get(5);
+    public OffsetDateTime getWorkflowStart() {
+        return (OffsetDateTime) get(5);
     }
 
     /**
      * Setter for <code>mart.workflow.workflow_end</code>.
      */
-    public WorkflowRecord setWorkflowEnd(LocalDateTime value) {
+    public WorkflowRecord setWorkflowEnd(OffsetDateTime value) {
         set(6, value);
         return this;
     }
@@ -121,8 +121,8 @@ public class WorkflowRecord extends TableRecordImpl<WorkflowRecord> {
     /**
      * Getter for <code>mart.workflow.workflow_end</code>.
      */
-    public LocalDateTime getWorkflowEnd() {
-        return (LocalDateTime) get(6);
+    public OffsetDateTime getWorkflowEnd() {
+        return (OffsetDateTime) get(6);
     }
 
     /**
@@ -169,7 +169,7 @@ public class WorkflowRecord extends TableRecordImpl<WorkflowRecord> {
     /**
      * Create a detached, initialised WorkflowRecord
      */
-    public WorkflowRecord(String portalRunId, String libraryId, String workflowName, String workflowVersion, String workflowStatus, LocalDateTime workflowStart, LocalDateTime workflowEnd, BigDecimal workflowDuration, String workflowComment) {
+    public WorkflowRecord(String portalRunId, String libraryId, String workflowName, String workflowVersion, String workflowStatus, OffsetDateTime workflowStart, OffsetDateTime workflowEnd, BigDecimal workflowDuration, String workflowComment) {
         super(Workflow.WORKFLOW);
 
         setPortalRunId(portalRunId);

@@ -2,8 +2,9 @@ package dev.ccgcm.platform.orcanexus.mockdb.seed;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 import java.util.Optional;
 import org.jooq.Field;
 
@@ -100,13 +101,13 @@ public final class Boundaries {
     return SeedPlan.RANGE_END;
   }
 
-  /** Start of the first seeded day, 00:00:00. */
-  public static LocalDateTime timestampMin() {
-    return SeedPlan.RANGE_START.atStartOfDay();
+  /** Start of the first seeded day, 00:00:00 UTC. */
+  public static OffsetDateTime timestampMin() {
+    return SeedPlan.RANGE_START.atStartOfDay().atOffset(ZoneOffset.UTC);
   }
 
-  /** End of the last seeded day at whole seconds, 23:59:59. */
-  public static LocalDateTime timestampMax() {
-    return SeedPlan.RANGE_END.atTime(LocalTime.of(23, 59, 59));
+  /** End of the last seeded day at whole seconds, 23:59:59 UTC. */
+  public static OffsetDateTime timestampMax() {
+    return SeedPlan.RANGE_END.atTime(LocalTime.of(23, 59, 59)).atOffset(ZoneOffset.UTC);
   }
 }

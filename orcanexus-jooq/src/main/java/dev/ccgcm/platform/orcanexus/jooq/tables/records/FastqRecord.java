@@ -7,7 +7,7 @@ package dev.ccgcm.platform.orcanexus.jooq.tables.records;
 import dev.ccgcm.platform.orcanexus.jooq.tables.Fastq;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 
 import org.jooq.impl.TableRecordImpl;
 
@@ -203,7 +203,7 @@ public class FastqRecord extends TableRecordImpl<FastqRecord> {
     /**
      * Setter for <code>mart.fastq.last_modified_date</code>.
      */
-    public FastqRecord setLastModifiedDate(LocalDateTime value) {
+    public FastqRecord setLastModifiedDate(OffsetDateTime value) {
         set(12, value);
         return this;
     }
@@ -211,8 +211,8 @@ public class FastqRecord extends TableRecordImpl<FastqRecord> {
     /**
      * Getter for <code>mart.fastq.last_modified_date</code>.
      */
-    public LocalDateTime getLastModifiedDate() {
-        return (LocalDateTime) get(12);
+    public OffsetDateTime getLastModifiedDate() {
+        return (OffsetDateTime) get(12);
     }
 
     // -------------------------------------------------------------------------
@@ -229,7 +229,7 @@ public class FastqRecord extends TableRecordImpl<FastqRecord> {
     /**
      * Create a detached, initialised FastqRecord
      */
-    public FastqRecord(String sequencingRunId, LocalDate sequencingRunDate, String portalRunId, String cohortId, String bucket, String key, String libraryId, String filename, String format, Long size, String storageClass, String eTag, LocalDateTime lastModifiedDate) {
+    public FastqRecord(String sequencingRunId, LocalDate sequencingRunDate, String portalRunId, String cohortId, String bucket, String key, String libraryId, String filename, String format, Long size, String storageClass, String eTag, OffsetDateTime lastModifiedDate) {
         super(Fastq.FASTQ);
 
         setSequencingRunId(sequencingRunId);

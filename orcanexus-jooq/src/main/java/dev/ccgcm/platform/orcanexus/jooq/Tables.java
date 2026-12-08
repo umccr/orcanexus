@@ -5,6 +5,9 @@ package dev.ccgcm.platform.orcanexus.jooq;
 
 
 import dev.ccgcm.platform.orcanexus.jooq.tables.Bam;
+import dev.ccgcm.platform.orcanexus.jooq.tables.EmLibraryAliases;
+import dev.ccgcm.platform.orcanexus.jooq.tables.EmLibraryDns;
+import dev.ccgcm.platform.orcanexus.jooq.tables.EmLibraryServices;
 import dev.ccgcm.platform.orcanexus.jooq.tables.Fastq;
 import dev.ccgcm.platform.orcanexus.jooq.tables.Lims;
 import dev.ccgcm.platform.orcanexus.jooq.tables.Vcf;
@@ -23,6 +26,21 @@ public class Tables {
      * The table <code>mart.bam</code>.
      */
     public static final Bam BAM = Bam.BAM;
+
+    /**
+     * The table <code>mart.em_library_aliases</code>.
+     */
+    public static final EmLibraryAliases EM_LIBRARY_ALIASES = EmLibraryAliases.EM_LIBRARY_ALIASES;
+
+    /**
+     * The table <code>mart.em_library_dns</code>.
+     */
+    public static final EmLibraryDns EM_LIBRARY_DNS = EmLibraryDns.EM_LIBRARY_DNS;
+
+    /**
+     * The table <code>mart.em_library_services</code>.
+     */
+    public static final EmLibraryServices EM_LIBRARY_SERVICES = EmLibraryServices.EM_LIBRARY_SERVICES;
 
     /**
      * The table <code>mart.fastq</code>.

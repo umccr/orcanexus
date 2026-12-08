@@ -61,6 +61,14 @@ public final class RelationshipSpec {
         "workflow_output",
         columns("portal_run_id", Pool.PORTAL_RUN, "cohort_id", Pool.COHORT, "bucket", Pool.BUCKET));
     m.put("workflow_cost_report", columns("portal_run_id", Pool.PORTAL_RUN));
+    m.put("em_library_aliases", columns("library_id", Pool.LIBRARY));
+    m.put(
+        "em_library_dns",
+        columns(
+            "library_id", Pool.LIBRARY,
+            "internal_subject_id", Pool.SUBJECT,
+            "sample_id", Pool.SAMPLE));
+    m.put("em_library_services", columns("library_id", Pool.LIBRARY));
     return new RelationshipSpec(m);
   }
 

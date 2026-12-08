@@ -10,9 +10,8 @@ reshape the generated model to fit Java preferences.
   Spotless and Checkstyle.
 - Regenerate with the Maven profile `generate-jooq` in `orcanexus-jooq/pom.xml`. It connects to
   the database through the tunnel with IAM auth (see [Regenerating the model](#regenerating-the-model)).
-- The generator reads the **physical** schema (`inputSchema`) and emits the model under a
-  possibly different **generated** name (`outputSchema`). Keep the two concepts distinct in
-  configuration and comments.
+- The generator reads schema `mart` (`inputSchema`) and emits the model under the same name.
+  There is no rename step: the generated name is the physical name.
 
 ## Regenerating the model
 
@@ -50,20 +49,12 @@ probably scaled down to zero and is still resuming. Wait a moment and run `nexus
 Agents use the `regenerate-jooq` skill (`.agents/skills/regenerate-jooq/`), which follows this
 section.
 
-## Schema name mapping
+## Schema name
 
-The generated model is bound to the schema name captured at generation time. When the physical
-schema is named differently, jOOQ's runtime `RenderMapping` rewrites the generated name to the
-physical one at query-render time. No regeneration is needed.
-
-- Wired in `orcanexus-aurora` as `JooqSchemaMappingConfiguration` (a
-  `DefaultConfigurationCustomizer` bean), driven by `DatasourceProperties`.
-- Mappings are configuration, not code: a list under `orcanexus.datasource.schema-mappings`
-  (each entry `input` → `output`) in `application.yaml`, with environment overrides. Binding
-  conventions: [spring.md](spring.md).
-- **Keep concrete schema names out of Java and comments.** Code and Javadoc describe the
-  mechanism generically (generated → physical); names live only as configuration values, so a
-  future rename is a configuration change, not a code and comment sweep.
+The generated model is bound to schema `mart`, and every profile renders queries against it.
+There is no runtime schema mapping and no `DB_SCHEMA_*` setting. If the warehouse renames the
+schema, change `inputSchema` in the `generate-jooq` profile and
+[regenerate the model](#regenerating-the-model).
 
 ## Verifying DB-facing changes
 
@@ -72,6 +63,6 @@ physical one at query-render time. No regeneration is needed.
   endpoint such as `/api/v1/lims`. A `200` on `/api/v1/system/info` confirms startup only.
 - Offline, use the `mockdb` profile with `nexus_docker_up`
   ([offline-mockdb.md](offline-mockdb.md)). Its DDL comes from the committed model, so
-  regenerating the model needs no tool change, and the schema mapping is an identity mapping.
+  regenerating the model needs no tool change.
 - Through the tunnel, the `tunnel` profile needs the tunnel and an AWS session
   ([remote-tunnel.md](remote-tunnel.md)).

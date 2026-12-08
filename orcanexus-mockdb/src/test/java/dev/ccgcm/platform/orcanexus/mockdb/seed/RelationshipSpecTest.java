@@ -62,7 +62,16 @@ class RelationshipSpecTest {
     assertThat(spec.hasEntry("nope")).isFalse();
     assertThat(spec.tables())
         .containsExactly(
-            "lims", "fastq", "bam", "vcf", "workflow", "workflow_output", "workflow_cost_report");
+            "lims",
+            "fastq",
+            "bam",
+            "vcf",
+            "workflow",
+            "workflow_output",
+            "workflow_cost_report",
+            "em_library_aliases",
+            "em_library_dns",
+            "em_library_services");
     assertThat(spec.columnsOf("workflow_cost_report"))
         .containsExactly(Map.entry("portal_run_id", Pool.PORTAL_RUN));
     assertThat(spec.columnsOf("nope")).isEmpty();

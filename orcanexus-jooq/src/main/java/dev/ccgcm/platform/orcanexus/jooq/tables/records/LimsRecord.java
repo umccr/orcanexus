@@ -7,7 +7,7 @@ package dev.ccgcm.platform.orcanexus.jooq.tables.records;
 import dev.ccgcm.platform.orcanexus.jooq.tables.Lims;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 
 import org.jooq.impl.TableRecordImpl;
 
@@ -293,7 +293,7 @@ public class LimsRecord extends TableRecordImpl<LimsRecord> {
     /**
      * Setter for <code>mart.lims.load_datetime</code>.
      */
-    public LimsRecord setLoadDatetime(LocalDateTime value) {
+    public LimsRecord setLoadDatetime(OffsetDateTime value) {
         set(18, value);
         return this;
     }
@@ -301,8 +301,8 @@ public class LimsRecord extends TableRecordImpl<LimsRecord> {
     /**
      * Getter for <code>mart.lims.load_datetime</code>.
      */
-    public LocalDateTime getLoadDatetime() {
-        return (LocalDateTime) get(18);
+    public OffsetDateTime getLoadDatetime() {
+        return (OffsetDateTime) get(18);
     }
 
     // -------------------------------------------------------------------------
@@ -319,7 +319,7 @@ public class LimsRecord extends TableRecordImpl<LimsRecord> {
     /**
      * Create a detached, initialised LimsRecord
      */
-    public LimsRecord(String sequencingRunId, LocalDate sequencingRunDate, String libraryId, String aliasLibraryId, String internalSubjectId, String externalSubjectId, String sampleId, String externalSampleId, String experimentId, String projectId, String ownerId, String workflow, String phenotype, String type, String assay, String quality, String source, String truseqIndex, LocalDateTime loadDatetime) {
+    public LimsRecord(String sequencingRunId, LocalDate sequencingRunDate, String libraryId, String aliasLibraryId, String internalSubjectId, String externalSubjectId, String sampleId, String externalSampleId, String experimentId, String projectId, String ownerId, String workflow, String phenotype, String type, String assay, String quality, String source, String truseqIndex, OffsetDateTime loadDatetime) {
         super(Lims.LIMS);
 
         setSequencingRunId(sequencingRunId);

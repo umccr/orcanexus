@@ -4,15 +4,19 @@
 package dev.ccgcm.platform.orcanexus.jooq.tables;
 
 
+import dev.ccgcm.platform.orcanexus.jooq.Indexes;
 import dev.ccgcm.platform.orcanexus.jooq.Mart;
 import dev.ccgcm.platform.orcanexus.jooq.tables.records.LimsRecord;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
+import java.util.Arrays;
 import java.util.Collection;
+import java.util.List;
 
 import org.jooq.Condition;
 import org.jooq.Field;
+import org.jooq.Index;
 import org.jooq.Name;
 import org.jooq.PlainSQL;
 import org.jooq.QueryPart;
@@ -53,7 +57,7 @@ public class Lims extends TableImpl<LimsRecord> {
     /**
      * The column <code>mart.lims.sequencing_run_id</code>.
      */
-    public final TableField<LimsRecord, String> SEQUENCING_RUN_ID = createField(DSL.name("sequencing_run_id"), SQLDataType.CLOB, this, "");
+    public final TableField<LimsRecord, String> SEQUENCING_RUN_ID = createField(DSL.name("sequencing_run_id"), SQLDataType.VARCHAR(255), this, "");
 
     /**
      * The column <code>mart.lims.sequencing_run_date</code>.
@@ -63,87 +67,87 @@ public class Lims extends TableImpl<LimsRecord> {
     /**
      * The column <code>mart.lims.library_id</code>.
      */
-    public final TableField<LimsRecord, String> LIBRARY_ID = createField(DSL.name("library_id"), SQLDataType.CLOB, this, "");
+    public final TableField<LimsRecord, String> LIBRARY_ID = createField(DSL.name("library_id"), SQLDataType.VARCHAR(255), this, "");
 
     /**
      * The column <code>mart.lims.alias_library_id</code>.
      */
-    public final TableField<LimsRecord, String> ALIAS_LIBRARY_ID = createField(DSL.name("alias_library_id"), SQLDataType.CLOB, this, "");
+    public final TableField<LimsRecord, String> ALIAS_LIBRARY_ID = createField(DSL.name("alias_library_id"), SQLDataType.VARCHAR(255), this, "");
 
     /**
      * The column <code>mart.lims.internal_subject_id</code>.
      */
-    public final TableField<LimsRecord, String> INTERNAL_SUBJECT_ID = createField(DSL.name("internal_subject_id"), SQLDataType.CLOB, this, "");
+    public final TableField<LimsRecord, String> INTERNAL_SUBJECT_ID = createField(DSL.name("internal_subject_id"), SQLDataType.VARCHAR(255), this, "");
 
     /**
      * The column <code>mart.lims.external_subject_id</code>.
      */
-    public final TableField<LimsRecord, String> EXTERNAL_SUBJECT_ID = createField(DSL.name("external_subject_id"), SQLDataType.CLOB, this, "");
+    public final TableField<LimsRecord, String> EXTERNAL_SUBJECT_ID = createField(DSL.name("external_subject_id"), SQLDataType.VARCHAR(255), this, "");
 
     /**
      * The column <code>mart.lims.sample_id</code>.
      */
-    public final TableField<LimsRecord, String> SAMPLE_ID = createField(DSL.name("sample_id"), SQLDataType.CLOB, this, "");
+    public final TableField<LimsRecord, String> SAMPLE_ID = createField(DSL.name("sample_id"), SQLDataType.VARCHAR(255), this, "");
 
     /**
      * The column <code>mart.lims.external_sample_id</code>.
      */
-    public final TableField<LimsRecord, String> EXTERNAL_SAMPLE_ID = createField(DSL.name("external_sample_id"), SQLDataType.CLOB, this, "");
+    public final TableField<LimsRecord, String> EXTERNAL_SAMPLE_ID = createField(DSL.name("external_sample_id"), SQLDataType.VARCHAR(255), this, "");
 
     /**
      * The column <code>mart.lims.experiment_id</code>.
      */
-    public final TableField<LimsRecord, String> EXPERIMENT_ID = createField(DSL.name("experiment_id"), SQLDataType.CLOB, this, "");
+    public final TableField<LimsRecord, String> EXPERIMENT_ID = createField(DSL.name("experiment_id"), SQLDataType.VARCHAR(255), this, "");
 
     /**
      * The column <code>mart.lims.project_id</code>.
      */
-    public final TableField<LimsRecord, String> PROJECT_ID = createField(DSL.name("project_id"), SQLDataType.CLOB, this, "");
+    public final TableField<LimsRecord, String> PROJECT_ID = createField(DSL.name("project_id"), SQLDataType.VARCHAR(255), this, "");
 
     /**
      * The column <code>mart.lims.owner_id</code>.
      */
-    public final TableField<LimsRecord, String> OWNER_ID = createField(DSL.name("owner_id"), SQLDataType.CLOB, this, "");
+    public final TableField<LimsRecord, String> OWNER_ID = createField(DSL.name("owner_id"), SQLDataType.VARCHAR(255), this, "");
 
     /**
      * The column <code>mart.lims.workflow</code>.
      */
-    public final TableField<LimsRecord, String> WORKFLOW = createField(DSL.name("workflow"), SQLDataType.CLOB, this, "");
+    public final TableField<LimsRecord, String> WORKFLOW = createField(DSL.name("workflow"), SQLDataType.VARCHAR(255), this, "");
 
     /**
      * The column <code>mart.lims.phenotype</code>.
      */
-    public final TableField<LimsRecord, String> PHENOTYPE = createField(DSL.name("phenotype"), SQLDataType.CLOB, this, "");
+    public final TableField<LimsRecord, String> PHENOTYPE = createField(DSL.name("phenotype"), SQLDataType.VARCHAR(255), this, "");
 
     /**
      * The column <code>mart.lims.type</code>.
      */
-    public final TableField<LimsRecord, String> TYPE = createField(DSL.name("type"), SQLDataType.CLOB, this, "");
+    public final TableField<LimsRecord, String> TYPE = createField(DSL.name("type"), SQLDataType.VARCHAR(255), this, "");
 
     /**
      * The column <code>mart.lims.assay</code>.
      */
-    public final TableField<LimsRecord, String> ASSAY = createField(DSL.name("assay"), SQLDataType.CLOB, this, "");
+    public final TableField<LimsRecord, String> ASSAY = createField(DSL.name("assay"), SQLDataType.VARCHAR(255), this, "");
 
     /**
      * The column <code>mart.lims.quality</code>.
      */
-    public final TableField<LimsRecord, String> QUALITY = createField(DSL.name("quality"), SQLDataType.CLOB, this, "");
+    public final TableField<LimsRecord, String> QUALITY = createField(DSL.name("quality"), SQLDataType.VARCHAR(255), this, "");
 
     /**
      * The column <code>mart.lims.source</code>.
      */
-    public final TableField<LimsRecord, String> SOURCE = createField(DSL.name("source"), SQLDataType.CLOB, this, "");
+    public final TableField<LimsRecord, String> SOURCE = createField(DSL.name("source"), SQLDataType.VARCHAR(255), this, "");
 
     /**
      * The column <code>mart.lims.truseq_index</code>.
      */
-    public final TableField<LimsRecord, String> TRUSEQ_INDEX = createField(DSL.name("truseq_index"), SQLDataType.CLOB, this, "");
+    public final TableField<LimsRecord, String> TRUSEQ_INDEX = createField(DSL.name("truseq_index"), SQLDataType.VARCHAR(255), this, "");
 
     /**
      * The column <code>mart.lims.load_datetime</code>.
      */
-    public final TableField<LimsRecord, LocalDateTime> LOAD_DATETIME = createField(DSL.name("load_datetime"), SQLDataType.LOCALDATETIME(6), this, "");
+    public final TableField<LimsRecord, OffsetDateTime> LOAD_DATETIME = createField(DSL.name("load_datetime"), SQLDataType.TIMESTAMPWITHTIMEZONE(6), this, "");
 
     private Lims(Name alias, Table<LimsRecord> aliased) {
         this(alias, aliased, (Field<?>[]) null, null);
@@ -177,6 +181,11 @@ public class Lims extends TableImpl<LimsRecord> {
     @Override
     public Schema getSchema() {
         return aliased() ? null : Mart.MART;
+    }
+
+    @Override
+    public List<Index> getIndexes() {
+        return Arrays.asList(Indexes.LIMS_SEQUENCING_RUN_ID_IDX);
     }
 
     @Override

@@ -6,7 +6,7 @@ package dev.ccgcm.platform.orcanexus.jooq.tables.records;
 
 import dev.ccgcm.platform.orcanexus.jooq.tables.Vcf;
 
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 
 import org.jooq.impl.TableRecordImpl;
 
@@ -172,7 +172,7 @@ public class VcfRecord extends TableRecordImpl<VcfRecord> {
     /**
      * Setter for <code>mart.vcf.last_modified_date</code>.
      */
-    public VcfRecord setLastModifiedDate(LocalDateTime value) {
+    public VcfRecord setLastModifiedDate(OffsetDateTime value) {
         set(10, value);
         return this;
     }
@@ -180,8 +180,8 @@ public class VcfRecord extends TableRecordImpl<VcfRecord> {
     /**
      * Getter for <code>mart.vcf.last_modified_date</code>.
      */
-    public LocalDateTime getLastModifiedDate() {
-        return (LocalDateTime) get(10);
+    public OffsetDateTime getLastModifiedDate() {
+        return (OffsetDateTime) get(10);
     }
 
     // -------------------------------------------------------------------------
@@ -198,7 +198,7 @@ public class VcfRecord extends TableRecordImpl<VcfRecord> {
     /**
      * Create a detached, initialised VcfRecord
      */
-    public VcfRecord(String portalRunId, String cohortId, String bucket, String key, String libraryId, String filename, String format, Long size, String storageClass, String eTag, LocalDateTime lastModifiedDate) {
+    public VcfRecord(String portalRunId, String cohortId, String bucket, String key, String libraryId, String filename, String format, Long size, String storageClass, String eTag, OffsetDateTime lastModifiedDate) {
         super(Vcf.VCF);
 
         setPortalRunId(portalRunId);

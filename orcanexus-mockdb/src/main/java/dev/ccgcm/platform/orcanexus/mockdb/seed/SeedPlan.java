@@ -3,7 +3,7 @@ package dev.ccgcm.platform.orcanexus.mockdb.seed;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Random;
@@ -197,9 +197,9 @@ public final class SeedPlan {
     return Duration.ofSeconds(workflowDuration[checkWorkflow(j)]);
   }
 
-  /** Start as a UTC date-time, for timestamp columns without zone. */
-  public LocalDateTime workflowStartLocal(int j) {
-    return LocalDateTime.ofEpochSecond(workflowStart[checkWorkflow(j)], 0, ZoneOffset.UTC);
+  /** Start as a UTC offset date-time, for timestamp columns with a zone. */
+  public OffsetDateTime workflowStartTimestamp(int j) {
+    return workflowStart(j).atOffset(ZoneOffset.UTC);
   }
 
   // ---- row counts ------------------------------------------------------------------------

@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -34,6 +35,8 @@ class GenericSeederTest {
     final TableField<FakeRecord, LocalDate> d = createField(DSL.name("d"), SQLDataType.LOCALDATE);
     final TableField<FakeRecord, LocalDateTime> ts =
         createField(DSL.name("ts"), SQLDataType.LOCALDATETIME(6));
+    final TableField<FakeRecord, OffsetDateTime> tsz =
+        createField(DSL.name("tsz"), SQLDataType.TIMESTAMPWITHTIMEZONE(6));
     final TableField<FakeRecord, Long> big = createField(DSL.name("big"), SQLDataType.BIGINT);
     final TableField<FakeRecord, BigDecimal> num =
         createField(DSL.name("num"), SQLDataType.NUMERIC(10, 3));
@@ -76,6 +79,8 @@ class GenericSeederTest {
     assertThat(rows.get(1).get(t.big)).isEqualTo(Long.MAX_VALUE);
     assertThat(rows.get(1).get(t.num)).isEqualByComparingTo("9999999.999");
     assertThat(rows.get(0).get(t.d)).isEqualTo(Boundaries.dateMin());
+    assertThat(rows.get(0).get(t.tsz)).isEqualTo(Boundaries.timestampMin());
+    assertThat(rows.get(1).get(t.tsz)).isEqualTo(Boundaries.timestampMax());
     assertThat(rows.stream().map(r -> r.get(t.txt)).filter(s -> s != null))
         .allMatch(s -> s.startsWith("MOCK"));
     assertThat(seed(100, new ArrayList<>()).toString()).isEqualTo(rows.toString());
@@ -102,6 +107,7 @@ class GenericSeederTest {
     assertThat(record.get(t.num).precision()).isLessThanOrEqualTo(10);
     assertThat(record.get(t.d)).isNotNull();
     assertThat(record.get(t.ts)).isNotNull();
+    assertThat(record.get(t.tsz)).isNotNull();
     assertThat(record.get(t.flag)).isNotNull();
     assertThat(record.get(t.i)).isNotNull();
     for (Field<?> f : t.fields()) {

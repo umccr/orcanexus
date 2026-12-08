@@ -1,7 +1,7 @@
 # Spring conventions
 
 - Externalise settings with `@ConfigurationProperties(prefix = "orcanexus.<area>")` on a
-  `@Component` POJO (see `SystemProperties`, `DatasourceProperties`). They are component-scanned;
+  `@Component` POJO (see `SystemProperties`). They are component-scanned;
   do not add `@EnableConfigurationProperties`.
 - Where Spring Boot already provides a setting (e.g. `spring.data.web.pageable.*`), configure
   that instead of adding a custom property
@@ -11,8 +11,8 @@
   `orcanexus-aurora`, web in `orcanexus-rest`, cross-cutting composition in
   `orcanexus-application`.
 - Name `@Configuration` classes descriptively. Do **not** use a bare `JooqConfiguration`; it
-  collides with Boot's auto-configured bean `jooqConfiguration`. Use e.g.
-  `JooqSchemaMappingConfiguration`.
+  collides with Boot's auto-configured bean `jooqConfiguration`. Name the class for what it
+  customises.
 - Extend auto-configuration through customizer hooks (e.g. `DefaultConfigurationCustomizer`)
   rather than redefining the auto-configured bean.
 - Controllers taking `Pageable` must use `@ParameterObject`, so Swagger UI shows `page`, `size`
@@ -21,4 +21,4 @@
 - Profiles: `tunnel` (the default) and `mockdb`
   ([README.md](README.md#database-access)).
 
-jOOQ schema-mapping configuration: [jooq.md](jooq.md).
+jOOQ conventions: [jooq.md](jooq.md).

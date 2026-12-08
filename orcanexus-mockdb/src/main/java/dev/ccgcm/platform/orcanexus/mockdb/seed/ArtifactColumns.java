@@ -1,7 +1,8 @@
 package dev.ccgcm.platform.orcanexus.mockdb.seed;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 import java.util.BitSet;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
@@ -58,7 +59,7 @@ final class ArtifactColumns<R extends TableRecord<R>> {
   private final TableField<R, Long> size;
   private final TableField<R, String> storageClass;
   private final TableField<R, String> eTag;
-  private final TableField<R, LocalDateTime> lastModified;
+  private final TableField<R, OffsetDateTime> lastModified;
   // Fastq only (null for bam and vcf).
   private final TableField<R, String> runId;
   private final TableField<R, LocalDate> runDate;
@@ -79,7 +80,7 @@ final class ArtifactColumns<R extends TableRecord<R>> {
       TableField<R, Long> size,
       TableField<R, String> storageClass,
       TableField<R, String> eTag,
-      TableField<R, LocalDateTime> lastModified,
+      TableField<R, OffsetDateTime> lastModified,
       TableField<R, String> runId,
       TableField<R, LocalDate> runDate,
       String formatValue,
@@ -166,10 +167,11 @@ final class ArtifactColumns<R extends TableRecord<R>> {
         long sizeValue = MIN_SIZE + (long) (values.nextDouble() * (MAX_RANDOM_SIZE - MIN_SIZE));
         String storage = STORAGE_CLASSES.get(values.nextInt(STORAGE_CLASSES.size()));
         String etag = faker.regexify("[a-f0-9]{32}");
-        LocalDateTime modified =
-            LocalDateTime.of(
+        OffsetDateTime modified =
+            OffsetDateTime.of(
                 LocalDate.ofEpochDay(firstDay + values.nextInt((int) daySpan)),
-                java.time.LocalTime.ofSecondOfDay(values.nextInt(86_400)));
+                java.time.LocalTime.ofSecondOfDay(values.nextInt(86_400)),
+                ZoneOffset.UTC);
 
         LocalDate date = runDate == null ? null : plan.libraryDate(libraryIndex);
         if (fits && j == placement.minRow()) {
