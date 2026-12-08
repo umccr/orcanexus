@@ -5,14 +5,12 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import dev.ccgcm.platform.orcanexus.domain.model.LimsRecord;
 import dev.ccgcm.platform.orcanexus.domain.model.PageRequest;
 import dev.ccgcm.platform.orcanexus.domain.model.PageResult;
 import dev.ccgcm.platform.orcanexus.domain.service.FindLimsRecordsUseCase;
 import dev.ccgcm.platform.orcanexus.rest.config.PageRequestMapper;
 import dev.ccgcm.platform.orcanexus.rest.config.PaginationWebConfiguration;
 import java.util.List;
-import java.util.Map;
 import java.util.concurrent.atomic.AtomicReference;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -49,10 +47,7 @@ class LimsControllerPagingTest {
     FindLimsRecordsUseCase findLimsRecordsUseCase() {
       return pageRequest -> {
         LAST_REQUEST.set(pageRequest);
-        var content =
-            List.of(
-                new LimsRecord(Map.of("library_id", "L001")),
-                new LimsRecord(Map.of("library_id", "L002")));
+        var content = List.of(LimsRows.withLibraryId("L001"), LimsRows.withLibraryId("L002"));
         return new PageResult<>(content, pageRequest.page(), pageRequest.size(), 23L);
       };
     }

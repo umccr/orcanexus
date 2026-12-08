@@ -1,11 +1,10 @@
 package dev.ccgcm.platform.orcanexus.rest.controller;
 
-import dev.ccgcm.platform.orcanexus.domain.model.LimsRecord;
 import dev.ccgcm.platform.orcanexus.domain.service.FindLimsRecordsUseCase;
 import dev.ccgcm.platform.orcanexus.rest.config.PageRequestMapper;
+import dev.ccgcm.platform.orcanexus.rest.response.LimsResponse;
 import dev.ccgcm.platform.orcanexus.rest.response.PagedModels;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import java.util.Map;
 import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PagedModel;
@@ -30,9 +29,9 @@ public class LimsController {
   }
 
   @GetMapping
-  public PagedModel<Map<String, Object>> getLims(@ParameterObject Pageable pageable) {
+  public PagedModel<LimsResponse> getLims(@ParameterObject Pageable pageable) {
     var result = findLimsRecordsUseCase.getLims(pageRequestMapper.toDomain(pageable));
 
-    return PagedModels.from(result, LimsRecord::columns);
+    return PagedModels.from(result, LimsResponse::from);
   }
 }

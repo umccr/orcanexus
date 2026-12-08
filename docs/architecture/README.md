@@ -81,6 +81,13 @@ LimsController (rest)                      inbound adapter
                           └─► jOOQ generated model (jooq) ─► Aurora
 ```
 
+Data flows back as typed records, never as table rows. The repository selects the exposed
+columns by name and maps them with `Records.mapping` into the domain record `LimsRow`; the
+controller converts it to the response record `LimsResponse` (`rest.response`), whose
+`@JsonProperty` names are the JSON keys. The select list is the exposure contract: a table
+column not in it is neither returned nor sortable
+([ADR 0012](../decisions/0012-typed-resource-contracts.md)).
+
 This slice is the template for new resources: see [adding a resource](../dev/adding-a-resource.md).
 
 ## Package layout

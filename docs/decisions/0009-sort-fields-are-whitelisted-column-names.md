@@ -1,6 +1,6 @@
 # 9. Sort fields are physical column names, whitelisted
 
-- Status: Accepted
+- Status: Superseded by [0012](0012-typed-resource-contracts.md)
 - Date: 2026-11-10
 
 ## Context

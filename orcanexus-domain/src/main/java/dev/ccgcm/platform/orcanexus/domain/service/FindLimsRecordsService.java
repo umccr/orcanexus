@@ -1,6 +1,6 @@
 package dev.ccgcm.platform.orcanexus.domain.service;
 
-import dev.ccgcm.platform.orcanexus.domain.model.LimsRecord;
+import dev.ccgcm.platform.orcanexus.domain.model.LimsRow;
 import dev.ccgcm.platform.orcanexus.domain.model.PageRequest;
 import dev.ccgcm.platform.orcanexus.domain.model.PageResult;
 import dev.ccgcm.platform.orcanexus.domain.port.LimsQueryPort;
@@ -15,7 +15,7 @@ public final class FindLimsRecordsService implements FindLimsRecordsUseCase {
   }
 
   @Override
-  public PageResult<LimsRecord> getLims(PageRequest pageRequest) {
+  public PageResult<LimsRow> getLims(PageRequest pageRequest) {
     return limsQueryPort.getLims(pageRequest);
   }
 }

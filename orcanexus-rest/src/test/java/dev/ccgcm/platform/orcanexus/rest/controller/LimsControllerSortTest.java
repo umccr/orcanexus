@@ -7,7 +7,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import dev.ccgcm.platform.orcanexus.domain.model.InvalidSortFieldException;
-import dev.ccgcm.platform.orcanexus.domain.model.LimsRecord;
 import dev.ccgcm.platform.orcanexus.domain.model.PageRequest;
 import dev.ccgcm.platform.orcanexus.domain.model.PageResult;
 import dev.ccgcm.platform.orcanexus.domain.model.SortDirection;
@@ -16,7 +15,6 @@ import dev.ccgcm.platform.orcanexus.domain.service.FindLimsRecordsUseCase;
 import dev.ccgcm.platform.orcanexus.rest.config.PageRequestMapper;
 import dev.ccgcm.platform.orcanexus.rest.config.PaginationWebConfiguration;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicReference;
 import org.junit.jupiter.api.BeforeEach;
@@ -56,10 +54,7 @@ class LimsControllerSortTest {
         }
         LAST_REQUEST.set(pageRequest);
         return new PageResult<>(
-            List.of(new LimsRecord(Map.of("library_id", "L001"))),
-            pageRequest.page(),
-            pageRequest.size(),
-            1L);
+            List.of(LimsRows.withLibraryId("L001")), pageRequest.page(), pageRequest.size(), 1L);
       };
     }
   }

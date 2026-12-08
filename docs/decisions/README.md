@@ -57,8 +57,9 @@ Status values: Accepted, Superseded by NNNN.
 | 0006 | [Offset pagination via Spring Data web support](0006-offset-pagination-via-spring-data-web.md)          | Accepted           |
 | 0007 | [Prefer framework configuration over custom properties](0007-prefer-framework-configuration.md)         | Accepted           |
 | 0008 | [RFC 9457 problem details for errors](0008-rfc-9457-problem-details-for-errors.md)                      | Accepted           |
-| 0009 | [Sort fields are physical column names, whitelisted](0009-sort-fields-are-whitelisted-column-names.md)  | Accepted           |
+| 0009 | [Sort fields are physical column names, whitelisted](0009-sort-fields-are-whitelisted-column-names.md)  | Superseded by 0012 |
 | 0010 | [Local mock database](0010-local-mock-database.md)                                                      | Accepted           |
 | 0011 | [Spec-driven changes with OpenSpec](0011-adopt-openspec.md)                                             | Accepted           |
+| 0012 | [Typed resource contracts mapped from the generated model](0012-typed-resource-contracts.md)            | Accepted           |
 
 ADRs 0002 to 0005 were recorded retroactively; their reasoning is inferred and marked as such.
