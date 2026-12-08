@@ -7,6 +7,16 @@ This page is the guide for API consumers. The normative behaviour is the
 [api-pagination spec](../../openspec/specs/api-pagination/spec.md), changed only through an
 OpenSpec change; keep this page in step when a change is archived.
 
+## Naming
+
+* Every key in a response body is snake_case, including the paging envelope.
+* Values that the API defines, such as `sort` field names, are snake_case.
+* Values from the warehouse are returned as stored; their case is not changed.
+* Error responses keep the RFC 9457 member names (`type`, `title`, `status`, `detail`,
+  `instance`).
+
+See [ADR 0013](../decisions/0013-snake-case-response-convention.md).
+
 ## Pagination and sorting
 
 List endpoints are paged (offset based) and sortable:
@@ -26,7 +36,7 @@ The response is a Spring `PagedModel`:
 ```json
 {
   "content": [ { "<column>": "<value>" } ],
-  "page": { "size": 5, "number": 1, "totalElements": 1234, "totalPages": 247 }
+  "page": { "size": 5, "number": 1, "total_elements": 1234, "total_pages": 247 }
 }
 ```
 
