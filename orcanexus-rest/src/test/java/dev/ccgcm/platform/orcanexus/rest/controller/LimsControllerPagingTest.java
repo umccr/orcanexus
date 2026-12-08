@@ -10,6 +10,7 @@ import dev.ccgcm.platform.orcanexus.domain.model.PageResult;
 import dev.ccgcm.platform.orcanexus.domain.service.FindLimsRecordsUseCase;
 import dev.ccgcm.platform.orcanexus.rest.config.PageRequestMapper;
 import dev.ccgcm.platform.orcanexus.rest.config.PaginationWebConfiguration;
+import dev.ccgcm.platform.orcanexus.rest.config.SnakeCaseNamingConfiguration;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 import org.junit.jupiter.api.Test;
@@ -27,7 +28,8 @@ import org.springframework.test.web.servlet.MockMvc;
 @Import({
   LimsControllerPagingTest.StubConfig.class,
   PageRequestMapper.class,
-  PaginationWebConfiguration.class
+  PaginationWebConfiguration.class,
+  SnakeCaseNamingConfiguration.class
 })
 @TestPropertySource(
     properties = {
@@ -64,8 +66,10 @@ class LimsControllerPagingTest {
         .andExpect(jsonPath("$.content[0].library_id").value("L001"))
         .andExpect(jsonPath("$.page.size").value(5))
         .andExpect(jsonPath("$.page.number").value(1))
-        .andExpect(jsonPath("$.page.totalElements").value(23))
-        .andExpect(jsonPath("$.page.totalPages").value(5));
+        .andExpect(jsonPath("$.page.total_elements").value(23))
+        .andExpect(jsonPath("$.page.total_pages").value(5))
+        .andExpect(jsonPath("$.page.totalElements").doesNotExist())
+        .andExpect(jsonPath("$.page.totalPages").doesNotExist());
 
     assertThat(LAST_REQUEST.get()).isEqualTo(new PageRequest(1, 5));
   }
