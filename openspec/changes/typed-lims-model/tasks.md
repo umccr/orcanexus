@@ -32,7 +32,7 @@
 
 - [x] 6.1 Repeat 1.1 under `mockdb`; verify keys, order, empty-column form and value formats match the baseline, `sort` on every exposed field returns `200`, and `sort=no_such_column` returns `400`.
 - [x] 6.2 Run `mvn spotless:apply`, `mvn verify` and `make check`; verify all pass.
-- [ ] 6.3 Review the final diff for accidental changes and open the PR as a draft for maintainer review.
+- [x] 6.3 Review the final diff for accidental changes and open the PR as a draft for maintainer review.
 
 ## Workflow follow-up
 
