@@ -6,7 +6,8 @@ import dev.ccgcm.platform.orcanexus.jooq.tables.Workflow;
 import dev.ccgcm.platform.orcanexus.jooq.tables.WorkflowCostReport;
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 import org.jooq.impl.DSL;
 import org.jooq.impl.SQLDataType;
 import org.junit.jupiter.api.Test;
@@ -56,12 +57,14 @@ class BoundariesTest {
   void dateAndTimestampBoundariesMatchSeedRange() {
     assertThat(Boundaries.dateMin()).isEqualTo(SeedPlan.RANGE_START);
     assertThat(Boundaries.dateMax()).isEqualTo(SeedPlan.RANGE_END);
-    assertThat(Boundaries.timestampMin()).isEqualTo(SeedPlan.RANGE_START.atStartOfDay());
+    assertThat(Boundaries.timestampMin())
+        .isEqualTo(SeedPlan.RANGE_START.atStartOfDay().atOffset(ZoneOffset.UTC));
     var max = Boundaries.timestampMax();
     assertThat(max.toLocalDate()).isEqualTo(SeedPlan.RANGE_END);
     assertThat(max)
         .isEqualTo(
-            LocalDateTime.of(LocalDate.of(2025, 12, 31), java.time.LocalTime.of(23, 59, 59)));
+            OffsetDateTime.of(
+                LocalDate.of(2025, 12, 31), java.time.LocalTime.of(23, 59, 59), ZoneOffset.UTC));
   }
 
   @ParameterizedTest

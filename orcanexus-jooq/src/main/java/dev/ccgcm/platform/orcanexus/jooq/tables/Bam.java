@@ -7,7 +7,7 @@ package dev.ccgcm.platform.orcanexus.jooq.tables;
 import dev.ccgcm.platform.orcanexus.jooq.Mart;
 import dev.ccgcm.platform.orcanexus.jooq.tables.records.BamRecord;
 
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 import java.util.Collection;
 
 import org.jooq.Condition;
@@ -52,37 +52,37 @@ public class Bam extends TableImpl<BamRecord> {
     /**
      * The column <code>mart.bam.portal_run_id</code>.
      */
-    public final TableField<BamRecord, String> PORTAL_RUN_ID = createField(DSL.name("portal_run_id"), SQLDataType.CLOB, this, "");
+    public final TableField<BamRecord, String> PORTAL_RUN_ID = createField(DSL.name("portal_run_id"), SQLDataType.CHAR(16), this, "");
 
     /**
      * The column <code>mart.bam.cohort_id</code>.
      */
-    public final TableField<BamRecord, String> COHORT_ID = createField(DSL.name("cohort_id"), SQLDataType.CLOB, this, "");
+    public final TableField<BamRecord, String> COHORT_ID = createField(DSL.name("cohort_id"), SQLDataType.VARCHAR(255), this, "");
 
     /**
      * The column <code>mart.bam.bucket</code>.
      */
-    public final TableField<BamRecord, String> BUCKET = createField(DSL.name("bucket"), SQLDataType.CLOB, this, "");
+    public final TableField<BamRecord, String> BUCKET = createField(DSL.name("bucket"), SQLDataType.VARCHAR(63), this, "");
 
     /**
      * The column <code>mart.bam.key</code>.
      */
-    public final TableField<BamRecord, String> KEY = createField(DSL.name("key"), SQLDataType.CLOB, this, "");
+    public final TableField<BamRecord, String> KEY = createField(DSL.name("key"), SQLDataType.VARCHAR(1024), this, "");
 
     /**
      * The column <code>mart.bam.library_id</code>.
      */
-    public final TableField<BamRecord, String> LIBRARY_ID = createField(DSL.name("library_id"), SQLDataType.CLOB, this, "");
+    public final TableField<BamRecord, String> LIBRARY_ID = createField(DSL.name("library_id"), SQLDataType.VARCHAR(255), this, "");
 
     /**
      * The column <code>mart.bam.filename</code>.
      */
-    public final TableField<BamRecord, String> FILENAME = createField(DSL.name("filename"), SQLDataType.CLOB, this, "");
+    public final TableField<BamRecord, String> FILENAME = createField(DSL.name("filename"), SQLDataType.VARCHAR(1024), this, "");
 
     /**
      * The column <code>mart.bam.format</code>.
      */
-    public final TableField<BamRecord, String> FORMAT = createField(DSL.name("format"), SQLDataType.CLOB, this, "");
+    public final TableField<BamRecord, String> FORMAT = createField(DSL.name("format"), SQLDataType.VARCHAR(255), this, "");
 
     /**
      * The column <code>mart.bam.size</code>.
@@ -92,17 +92,17 @@ public class Bam extends TableImpl<BamRecord> {
     /**
      * The column <code>mart.bam.storage_class</code>.
      */
-    public final TableField<BamRecord, String> STORAGE_CLASS = createField(DSL.name("storage_class"), SQLDataType.CLOB, this, "");
+    public final TableField<BamRecord, String> STORAGE_CLASS = createField(DSL.name("storage_class"), SQLDataType.VARCHAR(255), this, "");
 
     /**
      * The column <code>mart.bam.e_tag</code>.
      */
-    public final TableField<BamRecord, String> E_TAG = createField(DSL.name("e_tag"), SQLDataType.CLOB, this, "");
+    public final TableField<BamRecord, String> E_TAG = createField(DSL.name("e_tag"), SQLDataType.VARCHAR(255), this, "");
 
     /**
      * The column <code>mart.bam.last_modified_date</code>.
      */
-    public final TableField<BamRecord, LocalDateTime> LAST_MODIFIED_DATE = createField(DSL.name("last_modified_date"), SQLDataType.LOCALDATETIME(6), this, "");
+    public final TableField<BamRecord, OffsetDateTime> LAST_MODIFIED_DATE = createField(DSL.name("last_modified_date"), SQLDataType.TIMESTAMPWITHTIMEZONE(6), this, "");
 
     private Bam(Name alias, Table<BamRecord> aliased) {
         this(alias, aliased, (Field<?>[]) null, null);

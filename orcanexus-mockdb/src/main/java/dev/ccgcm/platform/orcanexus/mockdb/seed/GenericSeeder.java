@@ -3,6 +3,7 @@ package dev.ccgcm.platform.orcanexus.mockdb.seed;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 import java.util.BitSet;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
@@ -138,8 +139,12 @@ public final class GenericSeeder implements TableSeeder {
     if (type == LocalDate.class) {
       return Optional.of(max ? Boundaries.dateMax() : Boundaries.dateMin());
     }
-    if (type == LocalDateTime.class) {
+    if (type == OffsetDateTime.class) {
       return Optional.of(max ? Boundaries.timestampMax() : Boundaries.timestampMin());
+    }
+    if (type == LocalDateTime.class) {
+      var t = max ? Boundaries.timestampMax() : Boundaries.timestampMin();
+      return Optional.of(t.toLocalDateTime());
     }
     return Optional.empty();
   }

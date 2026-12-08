@@ -6,7 +6,7 @@ package dev.ccgcm.platform.orcanexus.jooq.tables.pojos;
 
 import java.io.Serializable;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 
 
 /**
@@ -35,7 +35,7 @@ public class Lims implements Serializable {
     private final String quality;
     private final String source;
     private final String truseqIndex;
-    private final LocalDateTime loadDatetime;
+    private final OffsetDateTime loadDatetime;
 
     public Lims(Lims value) {
         this.sequencingRunId = value.sequencingRunId;
@@ -78,7 +78,7 @@ public class Lims implements Serializable {
         String quality,
         String source,
         String truseqIndex,
-        LocalDateTime loadDatetime
+        OffsetDateTime loadDatetime
     ) {
         this.sequencingRunId = sequencingRunId;
         this.sequencingRunDate = sequencingRunDate;
@@ -230,7 +230,7 @@ public class Lims implements Serializable {
     /**
      * Getter for <code>mart.lims.load_datetime</code>.
      */
-    public LocalDateTime getLoadDatetime() {
+    public OffsetDateTime getLoadDatetime() {
         return this.loadDatetime;
     }
 

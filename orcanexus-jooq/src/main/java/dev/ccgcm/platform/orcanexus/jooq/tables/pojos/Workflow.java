@@ -6,7 +6,7 @@ package dev.ccgcm.platform.orcanexus.jooq.tables.pojos;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 
 
 /**
@@ -22,8 +22,8 @@ public class Workflow implements Serializable {
     private final String workflowName;
     private final String workflowVersion;
     private final String workflowStatus;
-    private final LocalDateTime workflowStart;
-    private final LocalDateTime workflowEnd;
+    private final OffsetDateTime workflowStart;
+    private final OffsetDateTime workflowEnd;
     private final BigDecimal workflowDuration;
     private final String workflowComment;
 
@@ -45,8 +45,8 @@ public class Workflow implements Serializable {
         String workflowName,
         String workflowVersion,
         String workflowStatus,
-        LocalDateTime workflowStart,
-        LocalDateTime workflowEnd,
+        OffsetDateTime workflowStart,
+        OffsetDateTime workflowEnd,
         BigDecimal workflowDuration,
         String workflowComment
     ) {
@@ -99,14 +99,14 @@ public class Workflow implements Serializable {
     /**
      * Getter for <code>mart.workflow.workflow_start</code>.
      */
-    public LocalDateTime getWorkflowStart() {
+    public OffsetDateTime getWorkflowStart() {
         return this.workflowStart;
     }
 
     /**
      * Getter for <code>mart.workflow.workflow_end</code>.
      */
-    public LocalDateTime getWorkflowEnd() {
+    public OffsetDateTime getWorkflowEnd() {
         return this.workflowEnd;
     }
 

@@ -4,7 +4,7 @@ import dev.ccgcm.platform.orcanexus.jooq.tables.Workflow;
 import dev.ccgcm.platform.orcanexus.jooq.tables.records.WorkflowRecord;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 import java.util.BitSet;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
@@ -106,8 +106,8 @@ public final class WorkflowSeeder implements TableSeeder {
         int j = row++;
         var r = new WorkflowRecord();
 
-        LocalDateTime start = plan.workflowStartLocal(j);
-        LocalDateTime end = start.plus(plan.workflowDuration(j));
+        OffsetDateTime start = plan.workflowStartTimestamp(j);
+        OffsetDateTime end = start.plus(plan.workflowDuration(j));
         if (end.isAfter(Boundaries.timestampMax())) {
           end = Boundaries.timestampMax(); // keep the seeded timestamp range
         }

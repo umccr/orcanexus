@@ -52,22 +52,22 @@ public class WorkflowCostReport extends TableImpl<WorkflowCostReportRecord> {
     /**
      * The column <code>mart.workflow_cost_report.portal_run_id</code>.
      */
-    public final TableField<WorkflowCostReportRecord, String> PORTAL_RUN_ID = createField(DSL.name("portal_run_id"), SQLDataType.CLOB, this, "");
+    public final TableField<WorkflowCostReportRecord, String> PORTAL_RUN_ID = createField(DSL.name("portal_run_id"), SQLDataType.CHAR(16), this, "");
 
     /**
      * The column <code>mart.workflow_cost_report.workflow_name</code>.
      */
-    public final TableField<WorkflowCostReportRecord, String> WORKFLOW_NAME = createField(DSL.name("workflow_name"), SQLDataType.CLOB, this, "");
+    public final TableField<WorkflowCostReportRecord, String> WORKFLOW_NAME = createField(DSL.name("workflow_name"), SQLDataType.VARCHAR(255), this, "");
 
     /**
      * The column <code>mart.workflow_cost_report.workflow_version</code>.
      */
-    public final TableField<WorkflowCostReportRecord, String> WORKFLOW_VERSION = createField(DSL.name("workflow_version"), SQLDataType.CLOB, this, "");
+    public final TableField<WorkflowCostReportRecord, String> WORKFLOW_VERSION = createField(DSL.name("workflow_version"), SQLDataType.VARCHAR(255), this, "");
 
     /**
      * The column <code>mart.workflow_cost_report.workflow_status</code>.
      */
-    public final TableField<WorkflowCostReportRecord, String> WORKFLOW_STATUS = createField(DSL.name("workflow_status"), SQLDataType.CLOB, this, "");
+    public final TableField<WorkflowCostReportRecord, String> WORKFLOW_STATUS = createField(DSL.name("workflow_status"), SQLDataType.VARCHAR(255), this, "");
 
     /**
      * The column <code>mart.workflow_cost_report.total_cost</code>.
@@ -87,12 +87,12 @@ public class WorkflowCostReport extends TableImpl<WorkflowCostReportRecord> {
     /**
      * The column <code>mart.workflow_cost_report.ica_project</code>.
      */
-    public final TableField<WorkflowCostReportRecord, String> ICA_PROJECT = createField(DSL.name("ica_project"), SQLDataType.CLOB, this, "");
+    public final TableField<WorkflowCostReportRecord, String> ICA_PROJECT = createField(DSL.name("ica_project"), SQLDataType.VARCHAR(255), this, "");
 
     /**
      * The column <code>mart.workflow_cost_report.cost_unit</code>.
      */
-    public final TableField<WorkflowCostReportRecord, String> COST_UNIT = createField(DSL.name("cost_unit"), SQLDataType.CLOB, this, "");
+    public final TableField<WorkflowCostReportRecord, String> COST_UNIT = createField(DSL.name("cost_unit"), SQLDataType.VARCHAR(255), this, "");
 
     private WorkflowCostReport(Name alias, Table<WorkflowCostReportRecord> aliased) {
         this(alias, aliased, (Field<?>[]) null, null);

@@ -8,7 +8,7 @@ import dev.ccgcm.platform.orcanexus.jooq.Mart;
 import dev.ccgcm.platform.orcanexus.jooq.tables.records.WorkflowRecord;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 import java.util.Collection;
 
 import org.jooq.Condition;
@@ -53,37 +53,37 @@ public class Workflow extends TableImpl<WorkflowRecord> {
     /**
      * The column <code>mart.workflow.portal_run_id</code>.
      */
-    public final TableField<WorkflowRecord, String> PORTAL_RUN_ID = createField(DSL.name("portal_run_id"), SQLDataType.CLOB, this, "");
+    public final TableField<WorkflowRecord, String> PORTAL_RUN_ID = createField(DSL.name("portal_run_id"), SQLDataType.CHAR(16), this, "");
 
     /**
      * The column <code>mart.workflow.library_id</code>.
      */
-    public final TableField<WorkflowRecord, String> LIBRARY_ID = createField(DSL.name("library_id"), SQLDataType.CLOB, this, "");
+    public final TableField<WorkflowRecord, String> LIBRARY_ID = createField(DSL.name("library_id"), SQLDataType.VARCHAR(255), this, "");
 
     /**
      * The column <code>mart.workflow.workflow_name</code>.
      */
-    public final TableField<WorkflowRecord, String> WORKFLOW_NAME = createField(DSL.name("workflow_name"), SQLDataType.CLOB, this, "");
+    public final TableField<WorkflowRecord, String> WORKFLOW_NAME = createField(DSL.name("workflow_name"), SQLDataType.VARCHAR(255), this, "");
 
     /**
      * The column <code>mart.workflow.workflow_version</code>.
      */
-    public final TableField<WorkflowRecord, String> WORKFLOW_VERSION = createField(DSL.name("workflow_version"), SQLDataType.CLOB, this, "");
+    public final TableField<WorkflowRecord, String> WORKFLOW_VERSION = createField(DSL.name("workflow_version"), SQLDataType.VARCHAR(255), this, "");
 
     /**
      * The column <code>mart.workflow.workflow_status</code>.
      */
-    public final TableField<WorkflowRecord, String> WORKFLOW_STATUS = createField(DSL.name("workflow_status"), SQLDataType.CLOB, this, "");
+    public final TableField<WorkflowRecord, String> WORKFLOW_STATUS = createField(DSL.name("workflow_status"), SQLDataType.VARCHAR(255), this, "");
 
     /**
      * The column <code>mart.workflow.workflow_start</code>.
      */
-    public final TableField<WorkflowRecord, LocalDateTime> WORKFLOW_START = createField(DSL.name("workflow_start"), SQLDataType.LOCALDATETIME(6), this, "");
+    public final TableField<WorkflowRecord, OffsetDateTime> WORKFLOW_START = createField(DSL.name("workflow_start"), SQLDataType.TIMESTAMPWITHTIMEZONE(6), this, "");
 
     /**
      * The column <code>mart.workflow.workflow_end</code>.
      */
-    public final TableField<WorkflowRecord, LocalDateTime> WORKFLOW_END = createField(DSL.name("workflow_end"), SQLDataType.LOCALDATETIME(6), this, "");
+    public final TableField<WorkflowRecord, OffsetDateTime> WORKFLOW_END = createField(DSL.name("workflow_end"), SQLDataType.TIMESTAMPWITHTIMEZONE(6), this, "");
 
     /**
      * The column <code>mart.workflow.workflow_duration</code>.
@@ -93,7 +93,7 @@ public class Workflow extends TableImpl<WorkflowRecord> {
     /**
      * The column <code>mart.workflow.workflow_comment</code>.
      */
-    public final TableField<WorkflowRecord, String> WORKFLOW_COMMENT = createField(DSL.name("workflow_comment"), SQLDataType.CLOB, this, "");
+    public final TableField<WorkflowRecord, String> WORKFLOW_COMMENT = createField(DSL.name("workflow_comment"), SQLDataType.VARCHAR(65535), this, "");
 
     private Workflow(Name alias, Table<WorkflowRecord> aliased) {
         this(alias, aliased, (Field<?>[]) null, null);

@@ -8,7 +8,7 @@ import dev.ccgcm.platform.orcanexus.jooq.Mart;
 import dev.ccgcm.platform.orcanexus.jooq.tables.records.FastqRecord;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 import java.util.Collection;
 
 import org.jooq.Condition;
@@ -53,7 +53,7 @@ public class Fastq extends TableImpl<FastqRecord> {
     /**
      * The column <code>mart.fastq.sequencing_run_id</code>.
      */
-    public final TableField<FastqRecord, String> SEQUENCING_RUN_ID = createField(DSL.name("sequencing_run_id"), SQLDataType.CLOB, this, "");
+    public final TableField<FastqRecord, String> SEQUENCING_RUN_ID = createField(DSL.name("sequencing_run_id"), SQLDataType.VARCHAR(255), this, "");
 
     /**
      * The column <code>mart.fastq.sequencing_run_date</code>.
@@ -63,37 +63,37 @@ public class Fastq extends TableImpl<FastqRecord> {
     /**
      * The column <code>mart.fastq.portal_run_id</code>.
      */
-    public final TableField<FastqRecord, String> PORTAL_RUN_ID = createField(DSL.name("portal_run_id"), SQLDataType.CLOB, this, "");
+    public final TableField<FastqRecord, String> PORTAL_RUN_ID = createField(DSL.name("portal_run_id"), SQLDataType.CHAR(16), this, "");
 
     /**
      * The column <code>mart.fastq.cohort_id</code>.
      */
-    public final TableField<FastqRecord, String> COHORT_ID = createField(DSL.name("cohort_id"), SQLDataType.CLOB, this, "");
+    public final TableField<FastqRecord, String> COHORT_ID = createField(DSL.name("cohort_id"), SQLDataType.VARCHAR(255), this, "");
 
     /**
      * The column <code>mart.fastq.bucket</code>.
      */
-    public final TableField<FastqRecord, String> BUCKET = createField(DSL.name("bucket"), SQLDataType.CLOB, this, "");
+    public final TableField<FastqRecord, String> BUCKET = createField(DSL.name("bucket"), SQLDataType.VARCHAR(63), this, "");
 
     /**
      * The column <code>mart.fastq.key</code>.
      */
-    public final TableField<FastqRecord, String> KEY = createField(DSL.name("key"), SQLDataType.CLOB, this, "");
+    public final TableField<FastqRecord, String> KEY = createField(DSL.name("key"), SQLDataType.VARCHAR(1024), this, "");
 
     /**
      * The column <code>mart.fastq.library_id</code>.
      */
-    public final TableField<FastqRecord, String> LIBRARY_ID = createField(DSL.name("library_id"), SQLDataType.CLOB, this, "");
+    public final TableField<FastqRecord, String> LIBRARY_ID = createField(DSL.name("library_id"), SQLDataType.VARCHAR(255), this, "");
 
     /**
      * The column <code>mart.fastq.filename</code>.
      */
-    public final TableField<FastqRecord, String> FILENAME = createField(DSL.name("filename"), SQLDataType.CLOB, this, "");
+    public final TableField<FastqRecord, String> FILENAME = createField(DSL.name("filename"), SQLDataType.VARCHAR(1024), this, "");
 
     /**
      * The column <code>mart.fastq.format</code>.
      */
-    public final TableField<FastqRecord, String> FORMAT = createField(DSL.name("format"), SQLDataType.CLOB, this, "");
+    public final TableField<FastqRecord, String> FORMAT = createField(DSL.name("format"), SQLDataType.VARCHAR(255), this, "");
 
     /**
      * The column <code>mart.fastq.size</code>.
@@ -103,17 +103,17 @@ public class Fastq extends TableImpl<FastqRecord> {
     /**
      * The column <code>mart.fastq.storage_class</code>.
      */
-    public final TableField<FastqRecord, String> STORAGE_CLASS = createField(DSL.name("storage_class"), SQLDataType.CLOB, this, "");
+    public final TableField<FastqRecord, String> STORAGE_CLASS = createField(DSL.name("storage_class"), SQLDataType.VARCHAR(255), this, "");
 
     /**
      * The column <code>mart.fastq.e_tag</code>.
      */
-    public final TableField<FastqRecord, String> E_TAG = createField(DSL.name("e_tag"), SQLDataType.CLOB, this, "");
+    public final TableField<FastqRecord, String> E_TAG = createField(DSL.name("e_tag"), SQLDataType.VARCHAR(255), this, "");
 
     /**
      * The column <code>mart.fastq.last_modified_date</code>.
      */
-    public final TableField<FastqRecord, LocalDateTime> LAST_MODIFIED_DATE = createField(DSL.name("last_modified_date"), SQLDataType.LOCALDATETIME(6), this, "");
+    public final TableField<FastqRecord, OffsetDateTime> LAST_MODIFIED_DATE = createField(DSL.name("last_modified_date"), SQLDataType.TIMESTAMPWITHTIMEZONE(6), this, "");
 
     private Fastq(Name alias, Table<FastqRecord> aliased) {
         this(alias, aliased, (Field<?>[]) null, null);

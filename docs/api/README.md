@@ -55,3 +55,12 @@ Invalid input returns HTTP 400 as an RFC 9457 problem detail, for example
 | Unknown `sort` field                             | 400, message names the field     |
 
 See [ADR 0008](../decisions/0008-rfc-9457-problem-details-for-errors.md).
+
+## Timestamps
+
+Columns that hold a point in time (for example `load_datetime` in the LIMS records) are returned
+as ISO-8601 with a UTC offset, for example `2022-01-01T11:00:00+11:00`. Before the model moved to
+schema `mart` they were returned without an offset (`2022-01-01T11:00:00`). The offset is that of
+the server's default time zone, so the same instant can appear with a different offset on a
+differently configured host. Parse the offset rather than assuming one. Plain date columns such as
+`sequencing_run_date` are unchanged (`2022-01-01`).

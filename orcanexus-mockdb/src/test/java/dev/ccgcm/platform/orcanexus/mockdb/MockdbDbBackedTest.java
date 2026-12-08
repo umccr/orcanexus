@@ -12,7 +12,7 @@ import dev.ccgcm.platform.orcanexus.mockdb.testsupport.ScratchDatabaseExtension;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
@@ -20,6 +20,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
 import org.jooq.DSLContext;
+import org.jooq.DataType;
 import org.jooq.Field;
 import org.jooq.Table;
 import org.jooq.impl.DSL;
@@ -106,7 +107,7 @@ class MockdbDbBackedTest {
   void schemaOnEmptyDatabaseCreatesAllTables() throws SQLException {
     assertThat(schema()).isZero();
     assertThat(tableNamesInDatabase())
-        .hasSize(7)
+        .hasSize(Mart.MART.getTables().size())
         .containsExactlyInAnyOrderElementsOf(
             Mart.MART.getTables().stream().map(Table::getName).toList());
   }
@@ -122,7 +123,7 @@ class MockdbDbBackedTest {
 
     assertThat(count(dsl, lims)).isEqualTo(1);
     assertThat(dsl.select(lims.field("library_id")).from(lims).fetchOne(0)).isEqualTo("L9999999");
-    assertThat(tableNamesInDatabase()).hasSize(7);
+    assertThat(tableNamesInDatabase()).hasSize(Mart.MART.getTables().size());
   }
 
   /**
@@ -164,7 +165,7 @@ class MockdbDbBackedTest {
       var rows =
           dsl.fetch(
               "select column_name, data_type, is_nullable, numeric_precision, numeric_scale,"
-                  + " datetime_precision from information_schema.columns"
+                  + " datetime_precision, character_maximum_length from information_schema.columns"
                   + " where table_schema = ? and table_name = ? order by ordinal_position",
               SCHEMA,
               expected.getName());
@@ -177,7 +178,7 @@ class MockdbDbBackedTest {
         var type = field.getDataType();
         assertThat(row.get("data_type", String.class))
             .as(where + " type")
-            .isEqualTo(catalogType(type.getType()));
+            .isEqualTo(catalogType(type));
         assertThat("YES".equals(row.get("is_nullable", String.class)))
             .as(where + " nullable")
             .isEqualTo(type.nullable());
@@ -188,24 +189,35 @@ class MockdbDbBackedTest {
           assertThat(row.get("numeric_scale", Integer.class))
               .as(where + " scale")
               .isEqualTo(type.scale());
-        } else if (type.getType() == LocalDateTime.class) {
+        } else if (type.getType() == OffsetDateTime.class) {
           assertThat(row.get("datetime_precision", Integer.class))
               .as(where + " timestamp precision")
               .isEqualTo(type.precision());
+        } else if (type.getType() == String.class && type.hasLength()) {
+          assertThat(row.get("character_maximum_length", Integer.class))
+              .as(where + " length")
+              .isEqualTo(type.length());
         }
       }
     }
   }
 
-  private static String catalogType(Class<?> javaType) {
+  private static String catalogType(DataType<?> type) {
+    Class<?> javaType = type.getType();
     if (javaType == String.class) {
-      return "text";
+      return switch (type.getTypeName()) {
+        case "char" -> "character";
+        case "varchar" -> "character varying";
+        default -> "text";
+      };
     } else if (javaType == Long.class) {
       return "bigint";
+    } else if (javaType == Short.class) {
+      return "smallint";
     } else if (javaType == LocalDate.class) {
       return "date";
-    } else if (javaType == LocalDateTime.class) {
-      return "timestamp without time zone";
+    } else if (javaType == OffsetDateTime.class) {
+      return "timestamp with time zone";
     } else if (javaType == BigDecimal.class) {
       return "numeric";
     }
@@ -222,14 +234,14 @@ class MockdbDbBackedTest {
 
     assertThat(reset()).isZero();
 
-    assertThat(tableNamesInDatabase()).hasSize(7);
+    assertThat(tableNamesInDatabase()).hasSize(Mart.MART.getTables().size());
     assertThat(counts(DB.dsl()).values()).allMatch(n -> n == 0);
   }
 
   @Test
   void resetWithoutSchemaSucceeds() throws SQLException {
     assertThat(reset()).isZero();
-    assertThat(tableNamesInDatabase()).hasSize(7);
+    assertThat(tableNamesInDatabase()).hasSize(Mart.MART.getTables().size());
   }
 
   // (d) seed refusals

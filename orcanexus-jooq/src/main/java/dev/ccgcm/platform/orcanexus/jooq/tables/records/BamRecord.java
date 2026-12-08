@@ -6,7 +6,7 @@ package dev.ccgcm.platform.orcanexus.jooq.tables.records;
 
 import dev.ccgcm.platform.orcanexus.jooq.tables.Bam;
 
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 
 import org.jooq.impl.TableRecordImpl;
 
@@ -172,7 +172,7 @@ public class BamRecord extends TableRecordImpl<BamRecord> {
     /**
      * Setter for <code>mart.bam.last_modified_date</code>.
      */
-    public BamRecord setLastModifiedDate(LocalDateTime value) {
+    public BamRecord setLastModifiedDate(OffsetDateTime value) {
         set(10, value);
         return this;
     }
@@ -180,8 +180,8 @@ public class BamRecord extends TableRecordImpl<BamRecord> {
     /**
      * Getter for <code>mart.bam.last_modified_date</code>.
      */
-    public LocalDateTime getLastModifiedDate() {
-        return (LocalDateTime) get(10);
+    public OffsetDateTime getLastModifiedDate() {
+        return (OffsetDateTime) get(10);
     }
 
     // -------------------------------------------------------------------------
@@ -198,7 +198,7 @@ public class BamRecord extends TableRecordImpl<BamRecord> {
     /**
      * Create a detached, initialised BamRecord
      */
-    public BamRecord(String portalRunId, String cohortId, String bucket, String key, String libraryId, String filename, String format, Long size, String storageClass, String eTag, LocalDateTime lastModifiedDate) {
+    public BamRecord(String portalRunId, String cohortId, String bucket, String key, String libraryId, String filename, String format, Long size, String storageClass, String eTag, OffsetDateTime lastModifiedDate) {
         super(Bam.BAM);
 
         setPortalRunId(portalRunId);

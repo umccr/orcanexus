@@ -5,7 +5,7 @@ package dev.ccgcm.platform.orcanexus.jooq.tables.pojos;
 
 
 import java.io.Serializable;
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 
 
 /**
@@ -26,7 +26,7 @@ public class Bam implements Serializable {
     private final Long size;
     private final String storageClass;
     private final String eTag;
-    private final LocalDateTime lastModifiedDate;
+    private final OffsetDateTime lastModifiedDate;
 
     public Bam(Bam value) {
         this.portalRunId = value.portalRunId;
@@ -53,7 +53,7 @@ public class Bam implements Serializable {
         Long size,
         String storageClass,
         String eTag,
-        LocalDateTime lastModifiedDate
+        OffsetDateTime lastModifiedDate
     ) {
         this.portalRunId = portalRunId;
         this.cohortId = cohortId;
@@ -141,7 +141,7 @@ public class Bam implements Serializable {
     /**
      * Getter for <code>mart.bam.last_modified_date</code>.
      */
-    public LocalDateTime getLastModifiedDate() {
+    public OffsetDateTime getLastModifiedDate() {
         return this.lastModifiedDate;
     }
 

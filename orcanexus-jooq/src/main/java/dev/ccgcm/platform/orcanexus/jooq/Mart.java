@@ -5,6 +5,9 @@ package dev.ccgcm.platform.orcanexus.jooq;
 
 
 import dev.ccgcm.platform.orcanexus.jooq.tables.Bam;
+import dev.ccgcm.platform.orcanexus.jooq.tables.EmLibraryAliases;
+import dev.ccgcm.platform.orcanexus.jooq.tables.EmLibraryDns;
+import dev.ccgcm.platform.orcanexus.jooq.tables.EmLibraryServices;
 import dev.ccgcm.platform.orcanexus.jooq.tables.Fastq;
 import dev.ccgcm.platform.orcanexus.jooq.tables.Lims;
 import dev.ccgcm.platform.orcanexus.jooq.tables.Vcf;
@@ -38,6 +41,21 @@ public class Mart extends SchemaImpl {
      * The table <code>mart.bam</code>.
      */
     public final Bam BAM = Bam.BAM;
+
+    /**
+     * The table <code>mart.em_library_aliases</code>.
+     */
+    public final EmLibraryAliases EM_LIBRARY_ALIASES = EmLibraryAliases.EM_LIBRARY_ALIASES;
+
+    /**
+     * The table <code>mart.em_library_dns</code>.
+     */
+    public final EmLibraryDns EM_LIBRARY_DNS = EmLibraryDns.EM_LIBRARY_DNS;
+
+    /**
+     * The table <code>mart.em_library_services</code>.
+     */
+    public final EmLibraryServices EM_LIBRARY_SERVICES = EmLibraryServices.EM_LIBRARY_SERVICES;
 
     /**
      * The table <code>mart.fastq</code>.
@@ -86,6 +104,9 @@ public class Mart extends SchemaImpl {
     public final List<Table<?>> getTables() {
         return Arrays.asList(
             Bam.BAM,
+            EmLibraryAliases.EM_LIBRARY_ALIASES,
+            EmLibraryDns.EM_LIBRARY_DNS,
+            EmLibraryServices.EM_LIBRARY_SERVICES,
             Fastq.FASTQ,
             Lims.LIMS,
             Vcf.VCF,
