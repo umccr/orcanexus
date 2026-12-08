@@ -61,5 +61,6 @@ Status values: Accepted, Superseded by NNNN.
 | 0010 | [Local mock database](0010-local-mock-database.md)                                                      | Accepted           |
 | 0011 | [Spec-driven changes with OpenSpec](0011-adopt-openspec.md)                                             | Accepted           |
 | 0012 | [Typed resource contracts mapped from the generated model](0012-typed-resource-contracts.md)            | Accepted           |
+| 0013 | [snake_case for REST response keys and API-owned values](0013-snake-case-response-convention.md)        | Accepted           |
 
 ADRs 0002 to 0005 were recorded retroactively; their reasoning is inferred and marked as such.
