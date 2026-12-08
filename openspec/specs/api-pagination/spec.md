@@ -57,13 +57,13 @@ message, for invalid paging input. It SHALL NOT clamp or substitute a value.
 
 ### Requirement: PagedModel response envelope
 A paged response SHALL be a Spring `PagedModel`: a `content` array of records and a `page`
-object with `size`, `number`, `totalElements` and `totalPages`. Each record in `content` SHALL
+object with `size`, `number`, `total_elements` and `total_pages`. Each record in `content` SHALL
 have exactly the fields that the resource exposes, keyed by their physical column names. The
-response SHALL NOT include `hasNext` or `hasPrevious`.
+response SHALL NOT include `hasNext`, `hasPrevious`, `totalElements` or `totalPages`.
 
 #### Scenario: Envelope shape
 - **WHEN** a client requests `page=0&size=5` over 12 records
-- **THEN** `content` has 5 records and `page` is `{size: 5, number: 0, totalElements: 12, totalPages: 3}`
+- **THEN** `content` has 5 records and `page` is `{size: 5, number: 0, total_elements: 12, total_pages: 3}`
 
 #### Scenario: Only exposed fields
 - **WHEN** the queried table has a column that the resource does not expose
