@@ -16,7 +16,7 @@ has a `LimsRecord` (`jooq.tables.records`) and a table class `Lims`. The sort wh
 (`LimsRepository.orderBy`) uses `table.fields()`.
 
 Affected Maven modules: `orcanexus-domain`, `orcanexus-aurora`, `orcanexus-rest`. The module
-dependency rules in [AGENTS.md](../../../AGENTS.md) still hold: the domain record stays plain
+dependency rules in [AGENTS.md](../../../../AGENTS.md) still hold: the domain record stays plain
 Java, jOOQ types stay in `orcanexus-aurora`, and `orcanexus-rest` reads only the domain record.
 
 ## Goals / Non-Goals
@@ -38,7 +38,7 @@ Java, jOOQ types stay in `orcanexus-aurora`, and `orcanexus-rest` reads only the
    `Lims.LIMS` fields by name and fetches with `Records.mapping(<DomainRecord>::new)`. jOOQ
    checks arity and each type position against the record constructor at compile time, so
    regeneration that drops or retypes a mapped column breaks the build, which
-   [jooq.md](../../../docs/dev/jooq.md#regenerating-the-model) already routes to an OpenSpec
+   [jooq.md](../../../../docs/dev/jooq.md#regenerating-the-model) already routes to an OpenSpec
    change. The select list is the exposure list. The mapper is extracted as a package-visible
    static so tests can apply it without a database.
    Alternatives: per-field `r.get(LIMS.X)`. Same safety, more code; kept as the fallback for
@@ -100,7 +100,7 @@ Java, jOOQ types stay in `orcanexus-aurora`, and `orcanexus-rest` reads only the
 - [Jackson output differs subtly from the map (null handling, order)] → The key-pinning test
   runs against the current behaviour before the switch and must pass unchanged after it.
 - [A useful new `mart` column goes unnoticed] → Regeneration diffs are already reviewed
-  ([jooq.md](../../../docs/dev/jooq.md#regenerating-the-model)); exposing it is a new change.
+  ([jooq.md](../../../../docs/dev/jooq.md#regenerating-the-model)); exposing it is a new change.
 
 ## Migration Plan
 

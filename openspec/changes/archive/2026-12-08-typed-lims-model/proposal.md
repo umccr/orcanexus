@@ -5,13 +5,13 @@
 The LIMS slice passes each row through as an untyped map: `LimsRepository` wraps
 `record.intoMap()` in the domain `LimsRecord`, and the controller returns it as
 `Map<String, Object>`. No layer knows the column names or their types, so the `mart` schema is
-the API contract. [jooq-mart-schema](../archive/2026-12-08-jooq-mart-schema/design.md) showed the
+the API contract. [jooq-mart-schema](../2026-12-08-jooq-mart-schema/design.md) showed the
 cost: a column type change reached the JSON with no code change, and the only option was to
 document it. A new or renamed `mart` column would reach clients the same way, and OpenAPI shows
 the record as an open object with no fields.
 
 The maintainer wants to control which columns the API exposes, and the LIMS slice is the template
-for the next resources ([adding a resource](../../../docs/dev/adding-a-resource.md)), so the
+for the next resources ([adding a resource](../../../../docs/dev/adding-a-resource.md)), so the
 typed shape should be settled before it is copied.
 
 ## What Changes
